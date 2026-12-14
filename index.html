@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسار Claude: من الأساسيات إلى العمل اليومي</title>
+<meta name="claude:search" content="صفحة مسار تدريبي بالعربية لأستاذ جامعي وصاحب عمل، تمشيه في عروض Claude بالترتيب: الاشتراكات والنماذج وبطاقة السياق والسكلز والموصلات والعمل التجاري. لكل محطة هدف ومدة ومخرج وزر يفتح العرض، وسؤال تحقق سريع بتغذية فورية، مع شريط تقدّم.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F5EF,#10201E);--card:light-dark(#FFFFFF,#183230);--ink:light-dark(#1F3F5B,#E6F1EE);--soft:light-dark(#4A5A66,#AFC7C2);--teal:light-dark(#1A7A6E,#5CC2B2);--gold:light-dark(#9A7208,#E6C15A);--line:light-dark(#DDE5E2,#2A4743)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'Noto Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Noto Kufi Arabic',Tahoma,sans-serif;line-height:1.35;margin:0}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#1A7A6E;color:#F2FAF8;padding:48px 0 40px}
+.hero h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+.hero p{max-width:640px;margin:12px 0 0;color:#D3EEE9}
+.prog{margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bar{flex:1;min-width:200px;height:14px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#F3D27A;border-radius:99px;transition:width .4s}
+.prog b{font-size:20px}
+</style>
+<header class="hero">
+<div class="wrap">
+<h1>مسار Claude: من الأساسيات إلى العمل اليومي</h1>
+<p>ثماني محطات بالترتيب. افتح العرض، وطبّق على حسابك، ثم أجب عن سؤال التحقق لتُحسب المحطة منجزة.</p>
+<div class="prog"><div class="bar"><i id="fill"></i></div><b id="count">0 من 0</b></div>
+</div>
+</header>
+
+<style>
+.before{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:28px 0 8px}
+.before h2{font-size:22px;color:var(--teal)}
+.before ul{margin:10px 0 0;padding-inline-start:22px;color:var(--soft)}
+</style>
+<main class="wrap">
+<section class="before">
+<h2>قبل أن تبدأ</h2>
+<ul>
+<li>حساب Claude واحد تعتمده للمشاريع، لأن المشروع لا ينتقل بين الحسابات.</li>
+<li>فعّل <b>Code execution and file creation</b> من Settings ثم Capabilities، لأن السكلز وإنشاء الملفات تحتاجها.</li>
+<li>حساب Google شخصي لـ NotebookLM والموصلات، منفصل عن أي حساب فيه بيانات طلاب أو زبائن.</li>
+</ul>
+</section>
+
+<style>
+.steps{list-style:none;margin:24px 0;padding:0;display:grid;gap:18px}
+.st{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.st.done{border-color:var(--teal);box-shadow:inset -6px 0 0 var(--teal)}
+.num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--teal);font:800 24px 'Noto Kufi Arabic',sans-serif;border:2px solid var(--teal)}
+.done .num{background:var(--teal);color:var(--card)}
+.st h3{font-size:22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.tag{font-size:14px;font-weight:600;padding:2px 12px;border-radius:99px;background:var(--bg);color:var(--soft);border:1px solid var(--line)}
+.tag.t{color:var(--gold);border-color:var(--gold)}
+.st p{margin:0 0 6px;color:var(--soft)}
+.st p b{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:12px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700}
+.btn.sec{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.chk:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.done .chk{border-color:var(--teal);color:var(--teal)}
+.q{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px dashed var(--line)}
+.q p.qq{margin:0 0 8px;color:var(--ink);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:start}
+.opt.ok{border-color:var(--teal);background:light-dark(#E3F3EF,#1E4440)}
+.opt.no{border-color:light-dark(#B4462F,#E58A75);background:light-dark(#FBE9E4,#4A2620)}
+.fb{margin:8px 0 0;font-size:15px}
+.fb.ok{color:var(--teal)}.fb.no{color:light-dark(#9C3A26,#F0A08E)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt-tag{font-size:13px;font-weight:700;color:var(--gold)}
+@media(max-width:560px){.st{grid-template-columns:1fr}.num{width:44px;height:44px;font-size:20px}}
+</style>
+<ol class="steps" id="steps"></ol>
+
+<style>
+.extra{margin:36px 0}
+.extra h2{font-size:24px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;display:block}
+.ref b{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:18px;color:var(--ink)}
+.ref span{color:var(--soft);font-size:15px}
+footer{padding:28px 0 48px;color:var(--soft);font-size:14px}
+</style>
+</main>
+<footer class="wrap">ديسمبر 2026. الأسعار والحدود في العروض كما كانت في ديسمبر 2026 وقابلة للتغيير. التقدّم يُحفظ في متصفحك فقط.</footer>
+
+<script>
+{
+const D={
+subs:'https://claude.ai/artifact/6uNdWxHzwP1YsFoFhAp22V',
+models:'https://claude.ai/artifact/PmCvsudtMZcw92q1Sto4PV',
+ctx:'https://claude.ai/artifact/GSqMzcCLUAEepPDqBAYFDR',
+skills:'https://claude.ai/artifact/MSHCymSk29g6bMmHsd9bAG',
+conn:'https://claude.ai/artifact/2UbQqZ7zvF5Z7U7di5A562',
+biz:'https://claude.ai/artifact/XLdSuEF5UULyjGjXrjHtR6',
+l2:'https://claude.ai/artifact/Huwwuqihvmjukwu6SMp7R1',
+plans:'https://claude.ai/artifact/GAPykRQVV2as6CcV5NVGzR'
+};
+const steps=[
+{id:'h1',t:'اشتراكات Claude',min:'15 دقيقة',tools:['Claude'],learn:'الخطط الست، وما تعطيه الخطة المجانية وما لا تعطيه، ومتى يستحق الاشتراك.',make:'قرار الخطة المناسبة لحجم استخدامك.',links:[['افتح العرض',D.subs]],q:'أي خطة للأفراد لها اشتراك سنوي؟',o:['Pro فقط','Max فقط','Pro وMax وUltra'],a:0,e:'Pro وحدها لها اشتراك سنوي (200$). Max وUltra شهرية فقط.'},
+{id:'h2',t:'نماذج Claude',min:'15 دقيقة',tools:['Claude'],learn:'السلّم من Haiku إلى Fable، والفرق في العمق والسرعة والكلفة.',make:'قاعدة اختيار النموذج لكل مهمة.',links:[['افتح العرض',D.models]],q:'لماذا لا تستخدم Fable لمهمة ينجزها Sonnet؟',o:['لأنه لا يكتب بالعربية','لأنه يستهلك حدّ الاستخدام أسرع بلا فائدة','لأنه لا يقرأ الملفات'],a:1,e:'كل درجة أعلى في السلّم تضاعف الكلفة تقريباً، فالقاعدة: ابدأ بالأخف واصعد عند الحاجة.'},
+{id:'h3',t:'بطاقة السياق والمشروع',min:'30 دقيقة',tools:['Claude'],learn:'بطاقة من ستة أقسام، وصيغة md، وبناء مشروع بثماني خطوات.',make:'مشروع لمقرر تدرّسه أو لعمل تديره، فيه التعليمات والبطاقة.',links:[['افتح العرض',D.ctx]],q:'عندك حسابان. ما الذي ينتقل بينهما؟',o:['المشروع كاملاً','ملف بطاقة السياق','ذاكرة المشروع'],a:1,e:'المشروع لا ينتقل بين الحسابات، لكن البطاقة ملف تنسخه أينما شئت.'},
+{id:'h4',t:'السكلز',min:'25 دقيقة',tools:['Claude'],learn:'الفرق بين البطاقة («لمن») والسكل («كيف»)، وصنع سكل من المحادثة بست خطوات.',make:'سكل لمهمة تكررها كل أسبوع.',links:[['افتح العرض',D.skills]],q:'أين تعمل السكل بعد حفظها؟',o:['في مشروع واحد فقط','في المحادثة التي صُنعت فيها فقط','في الحساب كله: كل المحادثات والمشاريع'],a:2,e:'السكل خاصة بالحساب وتعمل في كل مكان فيه، بعكس البطاقة المرتبطة بمشروع.'},
+{id:'h5',t:'الموصلات',min:'20 دقيقة',tools:['Claude','Google'],learn:'ربط Claude بـ Gmail وDrive وCalendar وCanva، والمتاح في المجانية، والخصوصية.',make:'موصل واحد لحساب شخصي، بعد قراءة صلاحياته.',links:[['افتح العرض',D.conn]],q:'كم موصلاً مخصّصاً تسمح الخطة المجانية؟',o:['لا شيء','واحد','بلا حد'],a:1,e:'موصلات الدليل الجاهزة متاحة كلها، والموصل المخصّص برابط واحد فقط في المجانية.'},
+{id:'h6',t:'الإدارة والعمل التجاري',min:'30 دقيقة',tools:['Claude'],learn:'مشروع «إدارة العمل»، وبنك طلبات للزبائن والعروض والمبيعات والموردين والتسويق.',make:'بطاقة سياق لعملك، ورد حقيقي، وعرض سعر محسوب.',links:[['افتح العرض',D.biz]],q:'كيف تضمن صحة المجاميع في عرض السعر؟',o:['تثق بالناتج كما هو','تطلب الحساب بالكود، ثم تراجع كل رقم بنفسك','تطلب أرقاماً تقريبية'],a:1,e:'«احسب بالكود» تجعل Claude يشغّل الحساب فعلاً، والمراجعة الأخيرة عليك دائماً.'},
+{id:'h7',t:'من المحتوى إلى الأداة (للتدريس الجامعي)',min:'30 دقيقة',tools:['Claude','NotebookLM'],learn:'نشاط تفاعلي من طلب واحد، ومراجعة بـ NotebookLM، وأنشطة يحاكم فيها الطلاب إجابة الآلة.',make:'نشاط تفاعلي ونشاط «من أين لك هذا؟» لمحاضرة قادمة.',links:[['افتح العرض',D.l2]],q:'ما هدف نشاط «من أين لك هذا؟»؟',o:['تعليم الطلاب استخدام الأداة','أن يتحقق الطلاب من مصدر معلومة الآلة','توفير وقت المحاضر'],a:1,e:'الهدف ليس استخدام الأداة بل التشكيك فيها والتحقق من مصادرها.'},
+{id:'h8',t:'Canva وNotebookLM',min:'15 دقيقة',tools:['Canva','NotebookLM'],learn:'ما يعطيه المجاني في الأداتين، ومتى يستحق الاشتراك.',make:'دفتر NotebookLM بحسابك من نصوص عرض أو عرضين، وملخص صوتي منه.',links:[['افتح العرض',D.plans]],q:'متى يحتاج صاحب العمل Canva Pro؟',o:['دائماً','إذا صار المحتوى عملاً تجارياً','لاستخدام القوالب المجانية'],a:1,e:'Canva للتعليم للتدريس فقط ولا يُستخدم تجارياً، فالعمل التجاري يحتاج Pro.'}
+];
+const refs=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={done:{},ans:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('claude-path-progress')||'{}')||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('claude-path-progress',JSON.stringify(st))}catch(e){}};
+const ol=document.getElementById('steps');
+const render=()=>{
+ol.innerHTML=steps.map((s,i)=>{const an=st.ans[s.id];const ok=an===s.a;return `<li class="st${st.done[s.id]?' done':''}"><div class="num">${i+1}</div><div>
+<h3>${esc(s.t)}</h3>
+<div class="meta"><span class="tag t">${esc(s.min)}</span>${s.tools.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
+<p><b>ستتعلم:</b> ${esc(s.learn)}</p>
+<p><b>ستخرج بـ:</b> ${esc(s.make)}</p>
+${s.note?`<p class="opt-tag">${esc(s.note)}</p>`:''}
+<div class="acts">${s.links.map((l,j)=>`<a class="btn${j?' sec':''}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div>
+<div class="q" role="group" aria-label="سؤال تحقق"><p class="qq">سؤال تحقق: ${esc(s.q)}</p>
+<div class="opts">${s.o.map((o,j)=>`<button class="opt${an!==undefined&&j===s.a?' ok':''}${an===j&&!ok?' no':''}" data-id="${s.id}" data-j="${j}">${esc(o)}</button>`).join('')}</div>
+${an!==undefined?`<p class="fb ${ok?'ok':'no'}" aria-live="polite">${ok?'صحيح. ':'ليس تماماً. '}${esc(s.e)}</p>`:''}
+</div>
+</div></li>`}).join('');
+const n=steps.filter(s=>st.done[s.id]).length;
+document.getElementById('count').textContent=`${n} من ${steps.length}`;
+document.getElementById('fill').style.width=(n/steps.length*100)+'%';
+};
+ol.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const id=b.dataset.id,j=+b.dataset.j;const s=steps.find(x=>x.id===id);st.ans[id]=j;st.done[id]=(j===s.a);save();render();ol.querySelector(`[data-id="${id}"][data-j="${j}"]`)?.focus()});
+if(document.getElementById('refs'))document.getElementById('refs').innerHTML=refs.map(r=>`<a class="ref" href="${esc(r[2])}" target="_blank" rel="noopener"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></a>`).join('');
+render();
+}
+</script>
+</body>
+</html>
